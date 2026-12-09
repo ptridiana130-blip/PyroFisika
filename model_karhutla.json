@@ -1,0 +1,21 @@
+{
+  "akurasi": 1.0,
+  "jumlah_data": 360696,
+  "pohon": {
+    "f": "vapour_pressure_deficit",
+    "t": 0.895,
+    "l": {
+      "c": 0
+    },
+    "r": {
+      "f": "vapour_pressure_deficit",
+      "t": 1.795,
+      "l": {
+        "c": 1
+      },
+      "r": {
+        "c": 2
+      }
+    }
+  }
+}

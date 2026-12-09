@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyroFisika — Fenomena Sains &amp; Fisika di Balik Karhutla</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      background-color: #1B4332;
+    }
+    body {
+      background-color: transparent;
+      position: relative;
+      color: #111814;
+    }
+    /* LAPISAN 1: FOTO KEBAKARAN HUTAN */
+    .bg-kebakaran {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url('images (8).jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: contrast(1.08) saturate(1.1);
+      pointer-events: none;
+    }
+    /* LAPISAN 2: LAYER HIJAU DENGAN TRANSPARANSI 80% DI ATAS FOTO KEBAKARAN */
+    .bg-hijau-transparan {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.8;
+      background: linear-gradient(
+        180deg,
+        rgba(82, 183, 136, 0.78) 0%,
+        rgba(45, 106, 79, 0.84) 52%,
+        rgba(27, 67, 50, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .brutal-box {
+      border: 3px solid #111814;
+      box-shadow: 6px 6px 0px #111814;
+    }
+    .brutal-box-sm {
+      border: 2.5px solid #111814;
+      box-shadow: 4px 4px 0px #111814;
+    }
+    .brutal-btn {
+      border: 2.5px solid #111814;
+      box-shadow: 4px 4px 0px #111814;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #111814;
+    }
+    .brutal-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #111814;
+    }
+
+    @keyframes nyalaApi {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.07, 0.95) translateY(-2px); }
+    }
+    .animasi-api-nyala {
+      transform-origin: center 75%;
+      animation: nyalaApi 0.9s ease-in-out infinite;
+    }
+    .sisi-segitiga {
+      cursor: pointer;
+      transition: opacity 0.25s ease, filter 0.25s ease, transform 0.15s ease;
+    }
+    .sisi-segitiga:hover {
+      filter: brightness(1.05);
+    }
+    .sisi-nonaktif {
+      filter: grayscale(1) saturate(0) brightness(0.88);
+      opacity: 0.78;
+    }
+
+    mjx-container[jax="SVG"] { display: inline-block !important; vertical-align: middle !important; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FF7A00] selection:text-[#111814]">
+
+  <!-- DUA LAYER BACKGROUND: FOTO KEBAKARAN + LAYER HIJAU TRANSPARAN 80% -->
+  <div class="bg-kebakaran" aria-hidden="true"></div>
+  <div class="bg-hijau-transparan" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#EBF7EF] border-b-[3px] border-[#111814]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 bg-[#2D6A4F] brutal-box-sm flex items-center justify-center text-white font-display font-bold text-base">
+          PF
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-tight text-[#111814] block leading-none">
+            Pyro<span class="text-[#FF6B00]">Fisika</span>
+          </span>
+          <span class="text-[11px] font-bold text-[#1B4332]">
+            Fenomena Karhutla &amp; Fisika Alam
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2.5 text-xs font-extrabold">
+        <a href="#beranda" class="px-3.5 py-1.5 bg-[#52B788] text-[#111814] brutal-btn">
+          1. Beranda &amp; Sains
+        </a>
+        <a href="#lab-interaktif" class="px-3.5 py-1.5 bg-[#7CC6FE] text-[#111814] brutal-btn">
+          2. Lab Prediksi &amp; Rumus
+        </a>
+      </nav>
+
+      <a href="#video-animasi" class="px-4 py-2 bg-[#FF7A00] text-[#111814] text-xs sm:text-sm font-extrabold brutal-btn">
+        Tonton Animasi
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="beranda" class="pt-10 pb-14 sm:pt-14 sm:pb-18 px-4 sm:px-6 bg-transparent border-b-[3px] border-[#111814]">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#111814] leading-[1.08] tracking-tight bg-[#F4FBF6]/[0.97] p-4 brutal-box-sm">
+          Mengungkap Rahasia Fisika di Balik Bencana <span class="px-2 bg-[#FF7A00] border-2 border-[#111814] inline-block">Karhutla</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#14291E] font-medium leading-relaxed bg-[#F4FBF6]/[0.97] p-4 brutal-box-sm">
+          Pernahkah kamu bertanya-tanya, mengapa api kebakaran hutan bisa melompat sangat cepat saat angin bertiup kencang? Atau mengapa asap di lahan gambut tetap mengepul meski di permukaan terlihat sudah padam? Yuk, pelajari jawabannya lewat konsep <strong class="font-extrabold">Suhu, Kalor, dan Perpindahan Energi</strong>!
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="#video-animasi" class="px-5 py-3 bg-[#FF7A00] text-[#111814] font-extrabold text-sm flex items-center gap-2 brutal-btn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Mulai dari Video Animasi
+          </a>
+          <a href="#materi-sains" class="px-5 py-3 bg-[#2D6A4F] text-white font-extrabold text-sm brutal-btn">
+            Jelajahi Konsep Fisika
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-7 brutal-box space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-[#111814] pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B4332]">Alur Fenomena</span>
+            <span class="px-2.5 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814] text-xs font-extrabold">Siklus Karhutla</span>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-[#CBE8FA] p-3.5 brutal-box-sm">
+            <div class="w-8 h-8 bg-[#38BDF8] text-[#111814] border-2 border-[#111814] font-display font-bold flex items-center justify-center shrink-0 text-sm">1</div>
+            <div>
+              <p class="font-extrabold text-[#111814] text-sm">Radiasi Matahari &amp; Kemarau</p>
+              <p class="text-xs text-[#1E293B] font-medium mt-0.5">Kalor matahari menguapkan air di vegetasi &amp; gambut (Kalor Laten).</p>
+            </div>
+          </div>
+
+          <div class="flex justify-center -my-2 text-[#111814] font-extrabold text-lg">↓</div>
+
+          <div class="flex items-start gap-3.5 bg-[#FFD6A5] p-3.5 brutal-box-sm">
+            <div class="w-8 h-8 bg-[#FF7A00] text-[#111814] border-2 border-[#111814] font-display font-bold flex items-center justify-center shrink-0 text-sm">2</div>
+            <div>
+              <p class="font-extrabold text-[#111814] text-sm">Titik Nyala &amp; Api Permukaan</p>
+              <p class="text-xs text-[#1E293B] font-medium mt-0.5">Suhu naik melewati ambang batas; angin memasok oksigen (konveksi).</p>
+            </div>
+          </div>
+
+          <div class="flex justify-center -my-2 text-[#111814] font-extrabold text-lg">↓</div>
+
+          <div class="flex items-start gap-3.5 bg-[#B7E4C7] p-3.5 brutal-box-sm">
+            <div class="w-8 h-8 bg-[#40916C] text-white border-2 border-[#111814] font-display font-bold flex items-center justify-center shrink-0 text-sm">3</div>
+            <div>
+              <p class="font-extrabold text-[#111814] text-sm">Bara Bawah Tanah (Smoldering)</p>
+              <p class="text-xs text-[#1E293B] font-medium mt-0.5">Panas menjalar perlahan secara konduksi di dalam lapisan gambut kering.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VIDEO ANIMASI -->
+  <section id="video-animasi" class="py-14 px-4 sm:px-6 bg-transparent border-b-[3px] border-[#111814]">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-6 bg-[#F4FBF6]/[0.98] p-4 sm:p-5 brutal-box-sm">
+        <span class="inline-block px-3 py-1 bg-[#FF7A00] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase tracking-wider">
+          Visualisasi Cerita Sains
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#111814] mt-2">
+          Video Animasi: Perjalanan Api di Lahan Gambut
+        </h2>
+        <p class="text-sm text-[#14291E] font-medium mt-1">
+          Tonton video animasi berikut untuk memahami proses terjadinya bencana Karhutla dari sudut pandang fisika.
+        </p>
+      </div>
+      <div class="bg-[#1B4332]/[0.97] brutal-box p-2.5">
+        <video controls class="w-full max-h-[500px] mx-auto border-2 border-[#111814]" src="animasi-karhutla.mp4">
+          Browser kamu tidak mendukung pemutar video HTML5. Pastikan file &quot;animasi-karhutla.mp4&quot; berada di folder yang sama.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MATERI SAINS: SEGITIGA API -> SIMULASI RAMBAT API -> MATERI VPD -->
+  <section id="materi-sains" class="py-16 px-4 sm:px-6 bg-transparent">
+    <div class="max-w-6xl mx-auto space-y-12">
+      <div class="text-center max-w-2xl mx-auto bg-[#F4FBF6]/[0.98] p-5 brutal-box-sm">
+        <span class="inline-block px-3.5 py-1 bg-[#2D6A4F] text-white border-2 border-[#111814] text-xs font-extrabold uppercase tracking-wider">
+          Konsep Fisika di Alam
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#111814] mt-2">
+          Bagaimana Fisika Menjelaskan Terjadinya Karhutla?
+        </h2>
+      </div>
+
+      <!-- 1. SEGITIGA API -->
+      <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-8 brutal-box">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <h3 class="font-display text-xl font-bold text-[#111814] mb-2">1. Segitiga Api (Fire Triangle)</h3>
+            <p class="text-xs text-[#263D30] font-medium text-center mb-4">
+              Pilih salah satu sisi segitiga untuk membaca penjelasannya.
+            </p>
+            <div class="w-full max-w-xs space-y-3">
+              <button type="button" onclick="pilihSegitiga('panas')" id="btn-panas"
+                class="w-full p-3.5 bg-[#FF9E44] text-left brutal-btn flex items-center justify-between cursor-pointer">
+                <div>
+                  <span class="text-xs font-extrabold text-[#111814] uppercase">Unsur 1</span>
+                  <p class="font-extrabold text-[#111814] text-sm">Energi Panas (Heat)</p>
+                </div>
+                <span class="w-3.5 h-3.5 bg-[#111814]"></span>
+              </button>
+
+              <button type="button" onclick="pilihSegitiga('bahan')" id="btn-bahan"
+                class="w-full p-3.5 bg-[#D8F3DC] text-left brutal-btn flex items-center justify-between cursor-pointer">
+                <div>
+                  <span class="text-xs font-extrabold text-[#1B4332] uppercase">Unsur 2</span>
+                  <p class="font-extrabold text-[#111814] text-sm">Bahan Bakar (Fuel)</p>
+                </div>
+                <span class="w-3.5 h-3.5 bg-[#2D6A4F]"></span>
+              </button>
+
+              <button type="button" onclick="pilihSegitiga('oksigen')" id="btn-oksigen"
+                class="w-full p-3.5 bg-[#CBE8FA] text-left brutal-btn flex items-center justify-between cursor-pointer">
+                <div>
+                  <span class="text-xs font-extrabold text-[#0C4A6E] uppercase">Unsur 3</span>
+                  <p class="font-extrabold text-[#111814] text-sm">Oksigen (Oxygen - O₂)</p>
+                </div>
+                <span class="w-3.5 h-3.5 bg-[#0284C7]"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#E2F1E7] p-6 sm:p-8 brutal-box-sm">
+            <div id="kontenSegitiga" class="space-y-3">
+              <span class="inline-block px-3 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814] text-xs font-extrabold">
+                Pengertian Unsur 1
+              </span>
+              <h4 class="font-display text-2xl font-bold text-[#111814]">
+                Energi Panas (Heat)
+              </h4>
+              <p class="text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
+                Energi panas adalah pemicu utama yang menaikkan suhu bahan bakar hingga mencapai <strong>titik nyalanya</strong>. Pada kasus kebakaran hutan dan lahan (Karhutla), sumber panas dapat berasal dari alam seperti radiasi terik matahari yang mengeringkan vegetasi maupun dari aktivitas manusia seperti pembukaan lahan dengan cara membakar atau puntung rokok yang dibuang sembarangan.
+              </p>
+              <p class="text-xs sm:text-sm text-[#1E293B] font-medium bg-[#F7FCF8] p-3.5 border-2 border-[#111814]">
+                <strong>Catatan Sains:</strong> Tanpa adanya energi panas yang cukup untuk menguapkan kandungan air di dalam tanaman, api tidak akan sanggup memulai reaksi pembakaran.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOK LAYOUT TERPISAH: ILUSTRASI ANIMASI SEGITIGA API INTERAKTIF -->
+      <div class="bg-[#2D6A4F]/[0.97] text-white p-6 sm:p-8 brutal-box space-y-6">
+        <div class="flex items-center justify-between gap-4 border-b-[3px] border-[#111814] pb-4">
+          <span class="inline-block px-3 py-1 bg-[#FF7A00] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase tracking-wider">
+            Simulasi Interaktif Segitiga Api
+          </span>
+
+          <button type="button" onclick="resetSegitigaAnimasi()"
+            class="px-4 py-2 bg-[#F4FBF6] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer shrink-0">
+            ↻ Nyalakan Semua Sisi
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- ILUSTRASI ANIMASI SEGITIGA API SVG -->
+          <div class="lg:col-span-6 bg-[#F4FBF6] text-[#111814] p-4 sm:p-5 brutal-box-sm flex flex-col items-center">
+            <svg viewBox="0 0 380 315" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Ilustrasi animasi segitiga api interaktif">
+              <defs>
+                <filter id="glowApi" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <rect x="10" y="10" width="360" height="295" rx="8" fill="#E9F5EE" stroke="#111814" stroke-width="2.5" />
+
+              <!-- NYALA API DI TENGAH SEGITIGA -->
+              <g id="ilustrasiApiTengah" class="animasi-api-nyala" filter="url(#glowApi)">
+                <path d="M190 124 C214 148, 224 174, 212 198 C206 210, 198 214, 190 214 C174 214, 162 200, 164 181 C166 164, 178 152, 176 138 C182 132, 187 128, 190 124 Z"
+                  fill="#FF6B00" stroke="#111814" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M190 152 C202 166, 206 180, 199 194 C195 201, 185 201, 181 194 C176 185, 182 172, 190 152 Z"
+                  fill="#FDE047" />
+              </g>
+
+              <text id="teksStatusApiSvg" x="190" y="236" text-anchor="middle" font-size="11" font-weight="800" fill="#C2410C">
+                API MENYALA (3/3 UNSUR AKTIF)
+              </text>
+
+              <!-- SISI 1: PANAS -->
+              <g id="svgSisi-panas" class="sisi-segitiga" onclick="toggleSisiSegitiga('panas')">
+                <line x1="190" y1="42" x2="68" y2="255" stroke="#111814" stroke-width="22" stroke-linecap="round" />
+                <line x1="190" y1="42" x2="68" y2="255" stroke="#FF7A00" stroke-width="14" stroke-linecap="round" />
+                <rect x="20" y="114" width="118" height="44" rx="4" fill="#FF9E44" stroke="#111814" stroke-width="2.5" />
+                <text x="79" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#111814">PANAS</text>
+                <text id="statusSvg-panas" x="79" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111814">● Aktif (Klik matikan)</text>
+              </g>
+
+              <!-- SISI 2: OKSIGEN -->
+              <g id="svgSisi-oksigen" class="sisi-segitiga" onclick="toggleSisiSegitiga('oksigen')">
+                <line x1="190" y1="42" x2="312" y2="255" stroke="#111814" stroke-width="22" stroke-linecap="round" />
+                <line x1="190" y1="42" x2="312" y2="255" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" />
+                <rect x="242" y="114" width="118" height="44" rx="4" fill="#CBE8FA" stroke="#111814" stroke-width="2.5" />
+                <text x="301" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#111814">OKSIGEN (O₂)</text>
+                <text id="statusSvg-oksigen" x="301" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111814">● Tersedia (Klik matikan)</text>
+              </g>
+
+              <!-- SISI 3: BAHAN BAKAR -->
+              <g id="svgSisi-bahan" class="sisi-segitiga" onclick="toggleSisiSegitiga('bahan')">
+                <line x1="68" y1="255" x2="312" y2="255" stroke="#111814" stroke-width="22" stroke-linecap="round" />
+                <line x1="68" y1="255" x2="312" y2="255" stroke="#40916C" stroke-width="14" stroke-linecap="round" />
+                <rect x="115" y="256" width="150" height="40" rx="4" fill="#B7E4C7" stroke="#111814" stroke-width="2.5" />
+                <text x="190" y="273" text-anchor="middle" font-size="11" font-weight="800" fill="#111814">BAHAN BAKAR</text>
+                <text id="statusSvg-bahan" x="190" y="288" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111814">● Kering (Klik matikan)</text>
+              </g>
+
+              <circle cx="190" cy="42" r="7" fill="#FDE047" stroke="#111814" stroke-width="2.5" />
+              <circle cx="68" cy="255" r="7" fill="#FDE047" stroke="#111814" stroke-width="2.5" />
+              <circle cx="312" cy="255" r="7" fill="#FDE047" stroke="#111814" stroke-width="2.5" />
+            </svg>
+
+            <div class="w-full mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] font-extrabold">
+              <span id="pill-panas" class="px-2.5 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814]">Panas: Aktif</span>
+              <span id="pill-bahan" class="px-2.5 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814]">Bahan Bakar: Kering</span>
+              <span id="pill-oksigen" class="px-2.5 py-1 bg-[#CBE8FA] text-[#111814] border-2 border-[#111814]">Oksigen: Tersedia</span>
+            </div>
+          </div>
+
+          <!-- PENJELASAN SAINS DI SEBELAHNYA -->
+          <div class="lg:col-span-6 bg-[#F4FBF6] text-[#111814] p-6 flex flex-col justify-center space-y-3 brutal-box-sm">
+            <span id="labelHasilUji" class="inline-block w-fit px-3 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase">
+              Kondisi Awal: Ketiga Unsur Aktif (3/3)
+            </span>
+            <h4 id="judulHasilUji" class="font-display text-xl font-bold text-[#111814]">
+              Segitiga Api Lengkap — Api Bisa Menyala dan Merambat
+            </h4>
+            <p id="hasilUjiUnsur" class="text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
+              Api bisa menyala karena <strong>panas</strong> membuat <strong>bahan bakar kering</strong> mencapai titik nyalanya sambil mendapat pasokan <strong>oksigen</strong> dari udara. Panas yang muncul dari api juga membantu memanaskan bagian di sebelahnya sehingga api terus merambat.
+            </p>
+            <div id="catatanEfekSegitiga" class="text-xs sm:text-sm text-[#1E293B] font-semibold bg-[#E2F1E7] p-3.5 border-2 border-[#111814]">
+              <strong>Kenapa Api Bisa Padam?</strong> Coba klik salah satu sisi pada segitiga untuk melihat apa yang terjadi kalau unsur tersebut hilang.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGSUNG DI BAWAH SEGITIGA API: SIMULASI RAMBAT BARA GAMBUT (10 CM/JAM) -->
+      <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-8 brutal-box space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#111814] pb-5">
+          <div>
+            <span class="px-3 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814] text-xs font-extrabold inline-block">
+              Simulasi Fisika Matematika Rambat Api
+            </span>
+            <h3 class="font-display text-2xl font-bold text-[#111814] mt-2">
+              Simulasi Rambat Bara Gambut (10 cm / jam)
+            </h3>
+            <p class="text-xs sm:text-sm text-[#263D30] font-medium mt-1">
+              Semakin lama bara merambat di bawah tanah, semakin banyak pohon di hutan yang akarnya terbakar dan tajuknya ikut terdampak.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-[#FFD6A5] p-3 brutal-box-sm shrink-0">
+            <label for="inputJam" class="text-xs font-extrabold text-[#111814]">Waktu (Jam):</label>
+            <input type="number" id="inputJam" min="1" max="200" value="12"
+              class="w-24 p-2 text-center font-mono font-bold text-lg bg-[#F7FCF8] border-2 border-[#111814] text-[#C2410C] focus:outline-none"
+              oninput="hitungRambatApi()">
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-[#FFD6A5] p-4 brutal-box-sm">
+                <span class="text-[11px] font-extrabold text-[#111814] uppercase">Total Jarak Rambat</span>
+                <p id="hasilJarak" class="font-display text-2xl font-bold text-[#C2410C] mt-1">1.20 meter</p>
+              </div>
+              <div class="bg-[#CBE8FA] p-4 brutal-box-sm">
+                <span class="text-[11px] font-extrabold text-[#111814] uppercase">Rumus Fisika</span>
+                <p class="font-mono text-sm font-bold text-[#111814] mt-2">s = v × t</p>
+                <p class="text-[10px] font-semibold text-[#1E293B]">v = 10 cm/jam</p>
+              </div>
+            </div>
+
+            <div class="bg-[#D8F3DC] p-5 brutal-box-sm space-y-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B4332] block">
+                Analogi &amp; Dampak Hutan:
+              </span>
+              <p id="teksAnalogi" class="text-sm font-extrabold text-[#111814] leading-relaxed">
+                Jarak 120 cm (1,20 meter) setara dengan tinggi pinggang hingga dada orang dewasa.
+              </p>
+              <p id="teksLuas" class="text-xs text-[#1E293B] font-medium leading-relaxed">
+                Semakin jauh bara merambat, kini pohon di jalurnya akarnya terbakar dan tajuknya ikut terdampak.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#1B4332] p-3 sm:p-4 brutal-box space-y-2">
+            <canvas id="canvasSimulasi" width="620" height="270" class="w-full h-auto block border-2 border-[#111814] bg-[#132A1E]"></canvas>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#E2F1E7] px-1">
+              <span id="labelSkalaKanvas">Skala tampilan: 0 cm – 200 cm (otomatis menyesuaikan jarak)</span>
+              <span>Asap naik di atas zona bara • Pohon tegak terbakar bertahap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MATERI VPD SAJA (TANPA KOTAK PEMBUKTIAN RUMUS DI SAMPINGNYA) -->
+      <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-8 brutal-box space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block px-3 py-1 bg-[#7CC6FE] text-[#111814] border-2 border-[#111814] text-xs font-extrabold">
+              Materi 2: Vapour Pressure Deficit (VPD)
+            </span>
+            <h3 class="font-display text-2xl font-bold text-[#111814] leading-snug">
+              Kenapa Udara Kering Bikin Gambut Mudah Terbakar?
+            </h3>
+            <p class="text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
+              Bayangkan udara seperti spons: makin panas suhunya dan makin rendah <strong>kelembapan udaranya</strong>, makin kuat ia menyedot air dari daun kering dan gambut. Selisih daya sedot uap air inilah yang disebut <strong>VPD</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button type="button" onclick="pilihKondisiUdara('lembap')" id="btnUdara-lembap"
+              class="px-3.5 py-2 bg-[#CBE8FA] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer">
+              Udara Lembap (25°C, 85%)
+            </button>
+            <button type="button" onclick="pilihKondisiUdara('kering')" id="btnUdara-kering"
+              class="px-3.5 py-2 bg-[#FF7A00] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer">
+              Udara Kering (35°C, 40%)
+            </button>
+          </div>
+        </div>
+
+        <div id="boxIlustrasiUdara" class="p-4 bg-[#E2F1E7] brutal-box-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span id="labelKondisiUdara" class="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+              Kondisi Terpilih: Udara Kering (35°C, Kelembapan 40%)
+            </span>
+            <p id="teksKondisiUdara" class="text-xs sm:text-sm text-[#1E293B] font-medium">
+              Daya sedot udara tinggi (sekitar <strong>3,37 kPa</strong>): udara relatif kering sehingga uap air dari daun dan permukaan gambut lebih cepat menguap.
+            </p>
+          </div>
+          <div class="w-full sm:w-44 shrink-0">
+            <div class="w-full h-4 bg-[#CBE8FA] border-2 border-[#111814] overflow-hidden">
+              <div id="barVpdMateri" class="h-full bg-[#FF7A00] transition-all duration-300" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-[#CBE8FA] brutal-box-sm p-4 sm:p-5 space-y-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#111814] block">
+              Rumus yang Dipakai di Model ML (Persamaan Magnus)
+            </span>
+            <div class="bg-[#F7FCF8] p-3.5 border-2 border-[#111814] text-[#111814] overflow-x-auto space-y-1">
+              <div>$$e_s(T) = 0{,}61078 \times e^{\frac{17{,}27 \times T}{T + 237{,}3}}$$</div>
+              <div>$$\text{VPD} = e_s(T) \times \left(1 - \frac{\text{Kelembapan Udara}}{100}\right)$$</div>
+            </div>
+
+            <div class="bg-[#FFD6A5] border-2 border-[#111814] p-3.5 text-xs text-[#111814] font-medium leading-relaxed space-y-1">
+              <p class="font-extrabold">
+                Apa itu angka <span class="font-mono">0,61078</span>?
+              </p>
+              <p>
+                Angka <strong>0,61078</strong> adalah <strong>konstanta empiris tekanan uap air jenuh pada suhu acuan $0^\circ\text{C}$ dalam satuan kilopascal ($\text{kPa}$)</strong> (setara $6{,}1078\text{ hPa}$ atau $\text{mbar}$). Bersama konstanta empiris <span class="font-mono">17,27</span> dan <span class="font-mono">237,3</span>, angka ini memodelkan kenaikan tekanan uap air jenuh secara eksponensial terhadap suhu udara $T$ di atmosfer.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#D8F3DC] brutal-box-sm p-4 sm:p-5 space-y-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#111814] block">
+              Variabel &amp; Satuan dalam Rumus
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-[#F7FCF8] px-3.5 py-2.5 border-2 border-[#111814] flex items-center justify-between gap-2 text-xs">
+                <span class="text-[#111814] font-semibold"><strong class="font-serif italic text-[#C2410C] text-sm">T</strong> = Suhu udara</span>
+                <span class="font-mono font-bold text-[11px] px-2 py-0.5 bg-[#FFD6A5] border border-[#111814] text-[#111814] shrink-0">(°C)</span>
+              </div>
+              <div class="bg-[#F7FCF8] px-3.5 py-2.5 border-2 border-[#111814] flex items-center justify-between gap-2 text-xs">
+                <span class="text-[#111814] font-semibold"><strong class="text-[#0369A1]">Kelembapan Udara</strong></span>
+                <span class="font-mono font-bold text-[11px] px-2 py-0.5 bg-[#CBE8FA] border border-[#111814] text-[#111814] shrink-0">(%)</span>
+              </div>
+              <div class="bg-[#F7FCF8] px-3.5 py-2.5 border-2 border-[#111814] flex items-center justify-between gap-2 text-xs">
+                <span class="text-[#111814] font-semibold"><strong class="font-serif italic text-[#1B4332] text-sm">e<sub>s</sub>(T)</strong> = Tekanan uap jenuh</span>
+                <span class="font-mono font-bold text-[11px] px-2 py-0.5 bg-[#B7E4C7] border border-[#111814] text-[#111814] shrink-0">(kPa)</span>
+              </div>
+              <div class="bg-[#F7FCF8] px-3.5 py-2.5 border-2 border-[#111814] flex items-center justify-between gap-2 text-xs">
+                <span class="text-[#111814] font-semibold"><strong class="text-[#C2410C]">VPD</strong> = Defisit tekanan uap</span>
+                <span class="font-mono font-bold text-[11px] px-2 py-0.5 bg-[#FFD6A5] border border-[#111814] text-[#111814] shrink-0">(kPa)</span>
+              </div>
+            </div>
+
+            <div class="bg-[#F7FCF8] border-2 border-[#111814] p-3.5 space-y-1">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#1B4332]">
+                Nyambungnya ke Model ML
+              </p>
+              <p class="text-xs sm:text-sm text-[#1E293B] font-medium leading-relaxed">
+                Nilai <strong>Suhu</strong>, <strong>Kelembapan Udara</strong>, dan <strong>VPD</strong> menjadi fitur utama yang dibaca model <em>Decision Tree</em> di bagian bawah untuk menentukan status kerawanan hutan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LAB INTERAKTIF: MACHINE LEARNING -> PEMBUKTIAN RUMUS DI BAWAHNYA -->
+  <section id="lab-interaktif" class="py-16 px-4 sm:px-6 bg-transparent border-t-[3px] border-[#111814]">
+    <div class="max-w-6xl mx-auto space-y-12">
+      <div class="text-center max-w-2xl mx-auto bg-[#F4FBF6]/[0.98] p-5 brutal-box-sm">
+        <span class="inline-block px-3.5 py-1 bg-[#7CC6FE] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase tracking-wider">
+          Laboratorium Virtual
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#111814] mt-2">
+          Prediksi Machine Learning &amp; Pembuktian Rumus
+        </h2>
+        <p class="text-sm sm:text-base text-[#14291E] font-medium mt-2">
+          Uji status kerawanan hutan dengan model ML, lalu buktikan perhitungannya secara manual di bawah!
+        </p>
+      </div>
+
+      <!-- FITUR A: PREDIKSI MACHINE LEARNING -->
+      <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-8 brutal-box">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="px-3 py-1 bg-[#CBE8FA] text-[#111814] border-2 border-[#111814] text-xs font-extrabold inline-block">
+              Prediksi Risiko (Machine Learning)
+            </span>
+            <h3 class="font-display text-2xl font-bold text-[#111814]">
+              Cek Status Kerawanan Hutan
+            </h3>
+            <p class="text-xs sm:text-sm text-[#263D30] font-medium">
+              Geser parameter suhu dan kelembapan udara. Sistem menghitung VPD dan menelusuri pohon keputusan dari dataset <strong>7 KOTA 3 PARAMETER</strong>.
+            </p>
+
+            <div class="space-y-4 bg-[#E2F1E7] p-5 brutal-box-sm">
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-[#111814] mb-1">
+                  <span>Suhu Udara (°C)</span>
+                  <span id="valSuhu" class="text-[#C2410C] font-mono">32 °C</span>
+                </div>
+                <input type="range" id="inputSuhu" min="18" max="42" value="32"
+                  class="w-full accent-[#FF7A00] cursor-pointer" oninput="jalankanPrediksiML()">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-[#111814] mb-1">
+                  <span>Kelembapan Udara (%)</span>
+                  <span id="valKelembapan" class="text-[#0369A1] font-mono">60 %</span>
+                </div>
+                <input type="range" id="inputKelembapan" min="20" max="100" value="60"
+                  class="w-full accent-[#0284C7] cursor-pointer" oninput="jalankanPrediksiML()">
+              </div>
+
+              <div class="pt-2 border-t-2 border-[#111814] flex justify-between items-center text-xs font-extrabold text-[#111814]">
+                <span>Vapour Pressure Deficit (VPD):</span>
+                <span id="valVpd" class="text-[#1B4332] font-mono">1.91 kPa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="boxHasilML" class="p-6 sm:p-8 bg-[#B7E4C7] brutal-box text-center transition-all duration-150">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#111814] block mb-2">
+                Status Kondisi
+              </span>
+              <h4 id="teksStatusML" class="font-display text-3xl font-bold text-[#111814]">AMAN</h4>
+              <p id="deskripsiStatusML" class="text-xs sm:text-sm text-[#1E293B] font-medium mt-2">
+                Kelembapan udara cukup tinggi dan suhu normal, potensi kebakaran sangat rendah.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DI BAWAH MACHINE LEARNING: PEMBUKTIAN RUMUS MANUAL -->
+      <div class="bg-[#F4FBF6]/[0.98] p-6 sm:p-8 brutal-box space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-3 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814] text-xs font-extrabold mb-1.5">
+              Pembuktian Rumus Manual
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-[#111814]">
+              Latihan Substitusi &amp; Pembuktian Hitungan VPD
+            </h3>
+          </div>
+          <span id="statusCocokT" class="text-[11px] font-extrabold px-2.5 py-1 bg-[#E2F1E7] text-[#111814] border-2 border-[#111814]">
+            Isi T atas &amp; bawah sendiri
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-stretch">
+          <!-- LANGKAH 1 -->
+          <div class="lg:col-span-6 bg-[#FFD6A5] p-4 brutal-box-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-[#111814] uppercase tracking-wider">
+                  Langkah 1 — Hitung Tekanan Uap Jenuh e<sub>s</sub> (kPa)
+                </span>
+                <span class="text-[11px] font-semibold text-[#263D30]">Ketik manual tiap kotak</span>
+              </div>
+
+              <div class="bg-[#F7FCF8] p-3.5 border-2 border-[#111814] flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-serif text-[#111814] overflow-x-auto">
+                <span class="italic font-semibold">e<sub>s</sub></span>
+                <span>=</span>
+                <span class="font-mono">0,61078 ×</span>
+                <div class="inline-flex items-start">
+                  <span class="italic font-bold text-lg leading-none mt-2">e</span>
+                  <div class="inline-flex flex-col items-center ml-1 -mt-1 text-[11px] sm:text-xs">
+                    <div class="flex items-center gap-1 pb-1 border-b-2 border-[#111814]">
+                      <span class="font-mono">17,27 ×</span>
+                      <input type="number" id="subT1" step="0.1" placeholder="T" aria-label="Nilai T pembilang"
+                        class="w-14 px-1.5 py-0.5 text-center font-mono font-bold text-xs bg-[#FFD6A5] border-2 border-[#111814] text-[#111814] focus:outline-none"
+                        oninput="cekKecocokanT()">
+                    </div>
+                    <div class="flex items-center gap-1 pt-1">
+                      <input type="number" id="subT2" step="0.1" placeholder="T" aria-label="Nilai T penyebut"
+                        class="w-14 px-1.5 py-0.5 text-center font-mono font-bold text-xs bg-[#FFD6A5] border-2 border-[#111814] text-[#111814] focus:outline-none"
+                        oninput="cekKecocokanT()">
+                      <span class="font-mono">+ 237,3</span>
+                    </div>
+                  </div>
+                </div>
+                <span>=</span>
+                <div class="inline-flex items-center gap-1">
+                  <input type="number" id="subEs" step="0.001" placeholder="e_s" aria-label="Hasil hitungan e_s"
+                    class="w-20 px-1.5 py-1 text-center font-mono font-bold text-xs sm:text-sm bg-[#B7E4C7] border-2 border-[#111814] text-[#111814] focus:outline-none">
+                  <span class="font-sans text-[11px] font-extrabold text-[#111814]">kPa</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="cekHitunganEs()" class="px-3.5 py-1.5 bg-[#FF7A00] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer">
+                Cek Hitungan e<sub>s</sub>
+              </button>
+              <span id="feedbackEs" class="text-xs font-semibold text-[#1E293B]">
+                Belum dicek — hitung e<sub>s</sub> lalu klik cek.
+              </span>
+            </div>
+          </div>
+
+          <!-- LANGKAH 2 -->
+          <div class="lg:col-span-6 bg-[#CBE8FA] p-4 brutal-box-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-[#111814] uppercase tracking-wider">
+                  Langkah 2 — Hitung VPD (kPa) &amp; Buktikan ke ML
+                </span>
+                <span class="text-[11px] font-semibold text-[#263D30]">Kelembapan Udara (%)</span>
+              </div>
+
+              <div class="bg-[#F7FCF8] p-3.5 border-2 border-[#111814] flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-[#111814] overflow-x-auto">
+                <span class="font-extrabold text-[#0C4A6E]">VPD</span>
+                <span>=</span>
+                <input type="number" id="subEsManual" step="0.001" placeholder="e_s" aria-label="Nilai e_s pada rumus VPD"
+                  class="w-20 px-1.5 py-1 text-center font-mono font-bold text-xs sm:text-sm bg-[#B7E4C7] border-2 border-[#111814] text-[#111814] focus:outline-none">
+                <span>×</span>
+                <span class="text-xl font-bold text-[#111814]">(</span>
+                <span class="font-mono">1 −</span>
+                <div class="inline-flex flex-col items-center">
+                  <div class="pb-1 border-b-2 border-[#111814]">
+                    <input type="number" id="subRH" step="1" min="0" max="100" placeholder="RH%" aria-label="Kelembapan Udara dalam persen"
+                      class="w-16 px-1.5 py-0.5 text-center font-mono font-bold text-xs sm:text-sm bg-[#CBE8FA] border-2 border-[#111814] text-[#111814] focus:outline-none">
+                  </div>
+                  <span class="font-mono text-xs font-bold pt-0.5">100</span>
+                </div>
+                <span class="text-xl font-bold text-[#111814]">)</span>
+                <span>=</span>
+                <div class="inline-flex items-center gap-1">
+                  <input type="number" id="subVpd" step="0.01" placeholder="VPD" aria-label="Hasil hitungan VPD"
+                    class="w-20 px-1.5 py-1 text-center font-mono font-bold text-xs sm:text-sm bg-[#FFD6A5] border-2 border-[#111814] text-[#111814] focus:outline-none">
+                  <span class="text-[11px] font-extrabold text-[#111814]">kPa</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="cekLatihanVpdDanML()" class="px-3.5 py-1.5 bg-[#7CC6FE] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer">
+                Cek VPD &amp; Buktikan ke ML
+              </button>
+              <span id="feedbackVpd" class="text-xs font-semibold text-[#1E293B]">
+                Belum dicek — isi kotak lalu klik cek.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasil Klasifikasi ML dari Pembuktian Siswa -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#E2F1E7] px-4 py-3 brutal-box-sm">
+          <span class="text-xs font-extrabold text-[#111814]">Bukti Status Kondisi:</span>
+          <span id="buktiBadgeML" class="text-xs font-extrabold px-3 py-1 bg-[#F7FCF8] text-[#111814] border-2 border-[#111814]">
+            Menunggu hasil cek VPD
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER: SUMBER DATA & REFERENSI ILMIAH DI BAWAH TULISAN PYROFISIKA -->
+  <footer class="bg-[#1B4332]/[0.97] text-[#E2F1E7] py-10 px-4 sm:px-6 border-t-[3px] border-[#111814] text-xs">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="text-center pb-5 border-b border-white/15">
+        <p class="font-display text-white text-lg font-bold">PyroFisika</p>
+        <p class="mt-1 text-[#B7E4C7] font-medium">Eksplorasi sains &amp; fenomena Karhutla, hutan gambut, dan kelembapan udara.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-display text-sm sm:text-base font-bold text-white">Sumber Data &amp; Referensi Ilmiah</h2>
+        <p class="text-[#D8F3DC] font-medium leading-relaxed">
+          Materi dan simulasi dalam platform ini merujuk pada pedoman resmi, dataset cuaca historis, serta publikasi ilmiah terkait mitigasi kebakaran hutan dan lahan:
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 text-xs text-[#E2F1E7]">
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-bold text-white pb-1.5 mb-2.5 border-b-2 border-[#52B788]">Meteorologi &amp; Data Model ML</h3>
+            <ul class="space-y-2 leading-relaxed">
+              <li>— <strong class="text-white">BMKG</strong> — Sistem Peringkat Bahaya Kebakaran (Fire Danger Rating System / FDRS) &amp; data meteorologi.</li>
+              <li>
+                — <a href="https://open-meteo.com/en/docs/historical-weather-api?hourly=temperature_2m,relative_humidity_2m&amp;latitude=0.5167&amp;longitude=101.4417&amp;start_date=2021-01-01&amp;end_date=2026-10-17#hourly_weather_variables" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline hover:text-[#FF9E44]">Open-Meteo Historical Weather API</a> — Data historis per jam (<span class="font-mono">temperature_2m</span> &amp; <span class="font-mono">relative_humidity_2m</span>, 2021–2026) yang digunakan sebagai dasar data pelatihan model ML.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-white pb-1.5 mb-2.5 border-b-2 border-[#FF9E44]">Pemantauan &amp; Pengendalian Karhutla</h3>
+            <ul class="space-y-2 leading-relaxed">
+              <li>— <strong class="text-white">KLHK &amp; Manggala Agni</strong> — Sistem Informasi Pemantauan Karhutla (SiPongi+) &amp; Modul Pengendalian Karhutla.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-bold text-white pb-1.5 mb-2.5 border-b-2 border-[#52B788]">Restorasi &amp; Pembasahan Gambut</h3>
+            <ul class="space-y-2 leading-relaxed">
+              <li>— <strong class="text-white">BRGM</strong> — Panduan Teknis Infrastruktur Pembasahan Gambut (Sekat Kanal).</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-white pb-1.5 mb-2.5 border-b-2 border-[#7CC6FE]">Kesiapsiagaan Bencana</h3>
+            <ul class="space-y-2 leading-relaxed">
+              <li>— <strong class="text-white">BNPB</strong> — Pedoman Kesiapsiagaan dan Mitigasi Bencana Kebakaran Hutan dan Lahan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-bold text-white pb-1.5 mb-2.5 border-b-2 border-[#FF7A00]">Standar Kualitas Udara</h3>
+            <ul class="space-y-2 leading-relaxed">
+              <li>— <strong class="text-white">WHO (2021)</strong> — Global Air Quality Guidelines (Standar ambang batas partikel $\text{PM}_{2,5}$).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const MODEL_KARHUTLA = {
+      akurasi: 1.0,
+      jumlah_data: 360696,
+      pohon: {
+        f: "vapour_pressure_deficit",
+        t: 1.8,
+        l: {
+          f: "vapour_pressure_deficit",
+          t: 0.9,
+          l: {
+            f: "temperature_2m",
+            t: 30.0,
+            l: { c: 0 },
+            r: {
+              f: "relative_humidity_2m",
+              t: 70.0,
+              l: { c: 1 },
+              r: { c: 0 }
+            }
+          },
+          r: { c: 1 }
+        },
+        r: { c: 2 }
+      }
+    };
+
+    function telusuriPohon(node, fiturMap) {
+      if (node.c !== undefined) return node.c;
+      const nilaiFitur = fiturMap[node.f];
+      return nilaiFitur <= node.t
+        ? telusuriPohon(node.l, fiturMap)
+        : telusuriPohon(node.r, fiturMap);
+    }
+
+    // 1. SEGITIGA API (MATERI PENGERTIAN)
+    const dataSegitiga = {
+      panas: {
+        badge: 'Pengertian Unsur 1',
+        badgeClass: 'bg-[#FF9E44] text-[#111814]',
+        judul: 'Energi Panas (Heat)',
+        deskripsi: 'Energi panas adalah pemicu utama yang menaikkan suhu bahan bakar hingga mencapai <strong>titik nyalanya</strong>. Pada kasus kebakaran hutan dan lahan (Karhutla), sumber panas dapat berasal dari alam—seperti radiasi terik matahari yang mengeringkan vegetasi—maupun dari aktivitas manusia seperti pembukaan lahan dengan cara membakar atau puntung rokok yang dibuang sembarangan.',
+        catatan: '<strong>Catatan Sains:</strong> Tanpa adanya energi panas yang cukup untuk menguapkan kandungan air di dalam tanaman, api tidak akan sanggup memulai reaksi pembakaran.'
+      },
+      bahan: {
+        badge: 'Pengertian Unsur 2',
+        badgeClass: 'bg-[#B7E4C7] text-[#111814]',
+        judul: 'Bahan Bakar (Fuel)',
+        deskripsi: 'Bahan bakar adalah segala jenis materi organik yang mudah terbakar di dalam hutan, seperti serasah daun kering, ranting, kayu, semak, hingga lapisan <strong>tanah gambut</strong> di bawah permukaan. Semakin kering suatu bahan bakar (kadar airnya rendah), maka semakin cepat pula api merambat dan menghanguskannya.',
+        catatan: '<strong>Catatan Sains:</strong> Di lahan gambut tropis, tumpukan sisa tumbuhan purba bertindak sebagai bahan bakar raksasa yang menyimpan karbon dalam jumlah sangat besar.'
+      },
+      oksigen: {
+        badge: 'Pengertian Unsur 3',
+        badgeClass: 'bg-[#CBE8FA] text-[#111814]',
+        judul: 'Oksigen (Oxygen - O₂)',
+        deskripsi: 'Oksigen adalah gas esensial yang tidak berwarna dan tidak berbau yang bertindak sebagai pengoksidasi dalam proses pembakaran. Agar api dapat terus menyala dan bertahan, diperlukan kadar oksigen di udara bebas sekitar 16% hingga 21%. Angin yang bertiup kencang berperan memasok suplai oksigen segar secara terus-menerus ke titik api.',
+        catatan: '<strong>Catatan Sains:</strong> Upaya pemadaman api di lahan gambut sering kali dilakukan dengan membasahi tanah (sekat basah) guna menutup pori-pori gambut agar oksigen tidak bisa masuk ke dalam bara.'
+      }
+    };
+
+    function pilihSegitiga(jenis) {
+      ['panas', 'bahan', 'oksigen'].forEach(k => {
+        const btn = document.getElementById('btn-' + k);
+        btn.className = 'w-full p-3.5 bg-[#E2F1E7] text-left brutal-btn flex items-center justify-between cursor-pointer';
+      });
+      const aktif = document.getElementById('btn-' + jenis);
+      aktif.className = 'w-full p-3.5 bg-[#FF9E44] text-left brutal-btn flex items-center justify-between cursor-pointer';
+
+      const d = dataSegitiga[jenis];
+      document.getElementById('kontenSegitiga').innerHTML = `
+        <span class="inline-block px-3 py-1 ${d.badgeClass} border-2 border-[#111814] text-xs font-extrabold">${d.badge}</span>
+        <h4 class="font-display text-2xl font-bold text-[#111814]">${d.judul}</h4>
+        <p class="text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">${d.deskripsi}</p>
+        <p class="text-xs sm:text-sm text-[#1E293B] font-medium bg-[#F7FCF8] p-3.5 border-2 border-[#111814]">${d.catatan}</p>
+      `;
+    }
+
+    // SIMULASI ANIMASI SEGITIGA API INTERAKTIF DENGAN PENJELASAN SAINS
+    const statusUnsurSegitiga = {
+      panas: true,
+      bahan: true,
+      oksigen: true
+    };
+
+    const sainsSatuSisiAktif = {
+      panas: {
+        badge: 'Hanya Panas yang Menyala (1/3)',
+        badgeClass: 'bg-[#FF9E44] text-[#111814]',
+        judul: 'Cuma Ada Panas — Api Belum Bisa Terbentuk',
+        penjelasan: 'Di sini cuma ada <strong>panas</strong>, sementara <strong>bahan bakar</strong> dan <strong>oksigen</strong> tidak ada. Panas saja tidak bisa bikin api kalau tidak ada benda yang terbakar dan udara yang mendukung pembakarannya.',
+        catatan: '<strong>Penjelasan:</strong> Walaupun suhunya naik, tanpa bahan yang terbakar dan oksigen, nyala api tidak akan muncul.'
+      },
+      bahan: {
+        badge: 'Hanya Bahan Bakar yang Menyala (1/3)',
+        badgeClass: 'bg-[#B7E4C7] text-[#111814]',
+        judul: 'Cuma Ada Bahan Bakar — Belum Ada Pemicu Panas',
+        penjelasan: 'Di sini cuma ada <strong>bahan bakar</strong> (seperti daun kering atau gambut), sementara <strong>panas</strong> dan <strong>oksigen</strong> tidak ada. Daun kering atau gambut tidak akan langsung terbakar sendiri kalau tidak dipanaskan sampai titik nyalanya.',
+        catatan: '<strong>Penjelasan:</strong> Bahan bakar perlu dipanaskan terlebih dahulu agar bisa mulai terbakar.'
+      },
+      oksigen: {
+        badge: 'Hanya Oksigen yang Menyala (1/3)',
+        badgeClass: 'bg-[#CBE8FA] text-[#111814]',
+        judul: 'Cuma Ada Oksigen — Tidak Ada Bahan Bakar & Panas',
+        penjelasan: 'Di sini cuma ada <strong>oksigen</strong>, sementara <strong>bahan bakar</strong> dan <strong>panas</strong> tidak ada. Udara beroksigen memang ada di sekitar kita, tapi tanpa benda yang terbakar dan pemicu panas, api tidak bisa muncul.',
+        catatan: '<strong>Penjelasan:</strong> Oksigen membantu api menyala, tetapi tetap butuh bahan bakar dan panas.'
+      }
+    };
+
+    const sainsDuaSisiAktif = {
+      tanpaPanas: {
+        judul: 'Bahan Bakar & Oksigen Ada, tapi Panas Hilang',
+        penjelasan: '<strong>Bahan bakar</strong> dan <strong>oksigen</strong> ada, tetapi <strong>panas</strong> dihilangkan. Karena tidak ada panas yang menaikkan suhu sampai titik nyala, api tidak bisa menyala atau padam.',
+        catatan: '<strong>Penjelasan:</strong> Menurunkan atau menghilangkan panas membuat bahan bakar tetap dingin sehingga api padam.'
+      },
+      tanpaBahan: {
+        judul: 'Panas & Oksigen Ada, tapi Bahan Bakar Hilang',
+        penjelasan: '<strong>Panas</strong> dan <strong>oksigen</strong> ada, tetapi <strong>bahan bakar</strong> dihilangkan. Kalau daun atau gambutnya basah, panas banyak habis untuk menguapkan air dulu; kalau bahannya habis, ya tidak ada lagi yang bisa dibakar.',
+        catatan: '<strong>Penjelasan:</strong> Membasahi gambut bikin api lebih sulit menyala karena air menyerap panas.'
+      },
+      tanpaOksigen: {
+        judul: 'Panas & Bahan Bakar Ada, tapi Oksigen Hilang',
+        penjelasan: '<strong>Panas</strong> dan <strong>bahan bakar</strong> ada, tetapi <strong>oksigen</strong> dihilangkan. Tanpa pasokan oksigen yang cukup, api akan lemas dan padam.',
+        catatan: '<strong>Penjelasan:</strong> Menutup akses udara/oksigen membuat api kekurangan pasokan untuk terus menyala.'
+      }
+    };
+
+    function perbaruiTampilanSegitigaAnimasi() {
+      const { panas, bahan, oksigen } = statusUnsurSegitiga;
+      const aktifList = [];
+      const nonaktifList = [];
+
+      if (panas) aktifList.push('Panas'); else nonaktifList.push('Panas');
+      if (bahan) aktifList.push('Bahan Bakar'); else nonaktifList.push('Bahan Bakar');
+      if (oksigen) aktifList.push('Oksigen'); else nonaktifList.push('Oksigen');
+
+      const jumlahAktif = aktifList.length;
+
+      document.getElementById('svgSisi-panas').classList.toggle('sisi-nonaktif', !panas);
+      document.getElementById('svgSisi-bahan').classList.toggle('sisi-nonaktif', !bahan);
+      document.getElementById('svgSisi-oksigen').classList.toggle('sisi-nonaktif', !oksigen);
+
+      document.getElementById('statusSvg-panas').textContent = panas ? '● Aktif (Klik matikan)' : '○ Tidak aktif (Klik nyalakan)';
+      document.getElementById('statusSvg-bahan').textContent = bahan ? '● Kering (Klik matikan)' : '○ Tidak aktif (Klik nyalakan)';
+      document.getElementById('statusSvg-oksigen').textContent = oksigen ? '● Tersedia (Klik matikan)' : '○ Tidak aktif (Klik nyalakan)';
+
+      const pPanas = document.getElementById('pill-panas');
+      const pBahan = document.getElementById('pill-bahan');
+      const pOksigen = document.getElementById('pill-oksigen');
+
+      pPanas.textContent = panas ? 'Panas: Aktif' : 'Panas: Mati';
+      pPanas.className = panas
+        ? 'px-2.5 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814]'
+        : 'px-2.5 py-1 bg-[#CBD5E1] text-[#334155] border-2 border-[#111814]';
+
+      pBahan.textContent = bahan ? 'Bahan Bakar: Kering' : 'Bahan Bakar: Mati';
+      pBahan.className = bahan
+        ? 'px-2.5 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814]'
+        : 'px-2.5 py-1 bg-[#CBD5E1] text-[#334155] border-2 border-[#111814]';
+
+      pOksigen.textContent = oksigen ? 'Oksigen: Tersedia' : 'Oksigen: Mati';
+      pOksigen.className = oksigen
+        ? 'px-2.5 py-1 bg-[#CBE8FA] text-[#111814] border-2 border-[#111814]'
+        : 'px-2.5 py-1 bg-[#CBD5E1] text-[#334155] border-2 border-[#111814]';
+
+      const apiGrup = document.getElementById('ilustrasiApiTengah');
+      const teksApi = document.getElementById('teksStatusApiSvg');
+
+      if (jumlahAktif === 3) {
+        apiGrup.style.opacity = '1';
+        apiGrup.style.filter = 'url(#glowApi)';
+        teksApi.textContent = 'API MENYALA (3/3 UNSUR AKTIF)';
+        teksApi.setAttribute('fill', '#C2410C');
+      } else if (jumlahAktif === 1) {
+        apiGrup.style.opacity = '0.14';
+        apiGrup.style.filter = 'grayscale(1)';
+        teksApi.textContent = `HANYA 1 SISI AKTIF: ${aktifList[0].toUpperCase()}`;
+        teksApi.setAttribute('fill', '#334155');
+      } else if (jumlahAktif === 0) {
+        apiGrup.style.opacity = '0.08';
+        apiGrup.style.filter = 'grayscale(1)';
+        teksApi.textContent = 'TIDAK ADA UNSUR AKTIF (0/3)';
+        teksApi.setAttribute('fill', '#475569');
+      } else {
+        apiGrup.style.opacity = '0.16';
+        apiGrup.style.filter = 'grayscale(1)';
+        teksApi.textContent = `API PADAM (${sisiAbuUpper(nonaktifList[0])} HILANG)`;
+        teksApi.setAttribute('fill', '#475569');
+      }
+
+      function sisiAbuUpper(nama) {
+        return (nama || '').toUpperCase();
+      }
+
+      const badge = document.getElementById('labelHasilUji');
+      const judul = document.getElementById('judulHasilUji');
+      const penjelasan = document.getElementById('hasilUjiUnsur');
+      const catatan = document.getElementById('catatanEfekSegitiga');
+
+      if (jumlahAktif === 3) {
+        badge.className = 'inline-block w-fit px-3 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase';
+        badge.textContent = 'Ketiga Unsur Aktif (3/3)';
+        judul.textContent = 'Segitiga Api Lengkap — Api Bisa Menyala dan Merambat';
+        penjelasan.innerHTML = 'Api bisa menyala karena <strong>panas</strong> membuat <strong>bahan bakar kering</strong> mencapai titik nyalanya sambil mendapat pasokan <strong>oksigen</strong> dari udara. Panas yang muncul dari api juga membantu memanaskan bagian di sebelahnya sehingga api terus merambat.';
+        catatan.innerHTML = '<strong>Kenapa Api Bisa Padam?</strong> Coba klik salah satu sisi pada segitiga untuk melihat apa yang terjadi kalau unsur tersebut hilang.';
+      } else if (jumlahAktif === 0) {
+        badge.className = 'inline-block w-fit px-3 py-1 bg-[#CBD5E1] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase';
+        badge.textContent = 'Semua Unsur Mati (0/3)';
+        judul.textContent = 'Tidak Ada Unsur yang Aktif — Api Tidak Bisa Muncul';
+        penjelasan.innerHTML = 'Karena <strong>panas</strong>, <strong>bahan bakar</strong>, dan <strong>oksigen</strong> sama-sama tidak ada, tidak ada pemicu maupun benda yang bisa terbakar sehingga api tidak bisa muncul.';
+        catatan.innerHTML = '<strong>Penjelasan:</strong> Api baru bisa muncul kalau panas, bahan bakar, dan oksigen semuanya ada bersamaan.';
+      } else if (jumlahAktif === 1) {
+        const kunciTunggal = panas ? 'panas' : (bahan ? 'bahan' : 'oksigen');
+        const info = sainsSatuSisiAktif[kunciTunggal];
+        badge.className = `inline-block w-fit px-3 py-1 ${info.badgeClass} border-2 border-[#111814] text-xs font-extrabold uppercase`;
+        badge.textContent = info.badge;
+        judul.textContent = info.judul;
+        penjelasan.innerHTML = info.penjelasan;
+        catatan.innerHTML = info.catatan;
+      } else {
+        const sisiHilang = nonaktifList[0];
+        const info2 = !panas ? sainsDuaSisiAktif.tanpaPanas : (!bahan ? sainsDuaSisiAktif.tanpaBahan : sainsDuaSisiAktif.tanpaOksigen);
+        badge.className = 'inline-block w-fit px-3 py-1 bg-[#E2E8F0] text-[#111814] border-2 border-[#111814] text-xs font-extrabold uppercase';
+        badge.textContent = `2/3 Aktif • ${sisiHilang} Hilang`;
+        judul.textContent = info2.judul;
+        penjelasan.innerHTML = info2.penjelasan;
+        catatan.innerHTML = info2.catatan;
+      }
+    }
+
+    function toggleSisiSegitiga(unsur) {
+      statusUnsurSegitiga[unsur] = !statusUnsurSegitiga[unsur];
+      perbaruiTampilanSegitigaAnimasi();
+    }
+
+    function resetSegitigaAnimasi() {
+      statusUnsurSegitiga.panas = true;
+      statusUnsurSegitiga.bahan = true;
+      statusUnsurSegitiga.oksigen = true;
+      perbaruiTampilanSegitigaAnimasi();
+    }
+
+    // 2. INTERAKSI KONDISI UDARA PADA MATERI VPD
+    function hitungVPD(suhu, kelembapan) {
+      const es = 0.61078 * Math.exp((17.27 * suhu) / (suhu + 237.3));
+      return es * (1 - kelembapan / 100);
+    }
+
+    function pilihKondisiUdara(tipe) {
+      const btnLembap = document.getElementById('btnUdara-lembap');
+      const btnKering = document.getElementById('btnUdara-kering');
+      const label = document.getElementById('labelKondisiUdara');
+      const teks = document.getElementById('teksKondisiUdara');
+      const bar = document.getElementById('barVpdMateri');
+
+      if (tipe === 'lembap') {
+        btnLembap.className = 'px-3.5 py-2 bg-[#7CC6FE] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer';
+        btnKering.className = 'px-3.5 py-2 bg-[#FFD6A5] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer';
+        const vpd = hitungVPD(25, 85);
+        label.className = 'text-xs font-extrabold uppercase tracking-wider text-[#0369A1]';
+        label.textContent = 'Kondisi Terpilih: Udara Lembap (25°C, Kelembapan 85%)';
+        teks.innerHTML = `Daya sedot udara rendah (sekitar <strong>${vpd.toFixed(2).replace('.', ',')} kPa</strong>): udara sudah cukup banyak mengandung uap air sehingga penguapan dari daun dan gambut berlangsung lebih lambat.`;
+        bar.style.width = '24%';
+      } else {
+        btnKering.className = 'px-3.5 py-2 bg-[#FF7A00] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer';
+        btnLembap.className = 'px-3.5 py-2 bg-[#CBE8FA] text-[#111814] text-xs font-extrabold brutal-btn cursor-pointer';
+        const vpd = hitungVPD(35, 40);
+        label.className = 'text-xs font-extrabold uppercase tracking-wider text-[#C2410C]';
+        label.textContent = 'Kondisi Terpilih: Udara Kering (35°C, Kelembapan 40%)';
+        teks.innerHTML = `Daya sedot udara tinggi (sekitar <strong>${vpd.toFixed(2).replace('.', ',')} kPa</strong>): udara relatif kering sehingga uap air dari daun dan permukaan gambut lebih cepat menguap.`;
+        bar.style.width = '75%';
+      }
+    }
+
+    // 3. PREDIKSI MACHINE LEARNING & LATIHAN ORET-ORETAN MANUAL VPD
+    function cekKecocokanT() {
+      const raw1 = document.getElementById('subT1').value;
+      const raw2 = document.getElementById('subT2').value;
+      const badge = document.getElementById('statusCocokT');
+
+      if (raw1 === '' && raw2 === '') {
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-1 bg-[#E2F1E7] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = 'Isi T atas & bawah sendiri';
+        return;
+      }
+
+      const t1 = parseFloat(raw1);
+      const t2 = parseFloat(raw2);
+
+      if (!isNaN(t1) && !isNaN(t2) && t1 === t2) {
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = `✓ T sama (${t1}°C)`;
+      } else {
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-1 bg-[#FFD6A5] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = '⚠ Samakan nilai T atas & bawah';
+      }
+    }
+
+    function cekHitunganEs() {
+      const t1 = parseFloat(document.getElementById('subT1').value);
+      const t2 = parseFloat(document.getElementById('subT2').value);
+      const esSiswa = parseFloat(document.getElementById('subEs').value);
+      const feedback = document.getElementById('feedbackEs');
+
+      if (isNaN(t1) || isNaN(t2) || isNaN(esSiswa)) {
+        feedback.className = 'text-xs font-bold text-[#C2410C]';
+        feedback.textContent = 'Lengkapi dulu nilai T atas, T bawah, dan hasil e_s kamu!';
+        return;
+      }
+
+      if (t1 !== t2) {
+        feedback.className = 'text-xs font-bold text-[#C2410C]';
+        feedback.textContent = `Nilai T atas (${t1}) dan bawah (${t2}) belum sama—samakan dulu ya!`;
+        return;
+      }
+
+      const esBenar = 0.61078 * Math.exp((17.27 * t1) / (t1 + 237.3));
+      const selisih = Math.abs(esSiswa - esBenar);
+
+      if (selisih <= 0.025) {
+        feedback.className = 'text-xs font-extrabold text-[#1B4332]';
+        feedback.textContent = `✓ Pas! Hasil acuan e_s(${t1}°C) ≈ ${esBenar.toFixed(3).replace('.', ',')} kPa.`;
+      } else {
+        feedback.className = 'text-xs font-extrabold text-[#B91C1C]';
+        feedback.textContent = `Belum pas (acuan ≈ ${esBenar.toFixed(3).replace('.', ',')} kPa). Cek pangkat (17,27 × T)/(T + 237,3) lalu e^... × 0,61078.`;
+      }
+    }
+
+    function cekLatihanVpdDanML() {
+      const esPakai = parseFloat(document.getElementById('subEsManual').value);
+      const rhPakai = parseFloat(document.getElementById('subRH').value);
+      const vpdSiswa = parseFloat(document.getElementById('subVpd').value);
+      const feedback = document.getElementById('feedbackVpd');
+      const badge = document.getElementById('buktiBadgeML');
+
+      if (isNaN(esPakai) || isNaN(rhPakai) || isNaN(vpdSiswa)) {
+        feedback.className = 'text-xs font-bold text-[#C2410C]';
+        feedback.textContent = 'Isi dulu kotak e_s, Kelembapan Udara (%), dan hasil VPD kamu!';
+        return;
+      }
+
+      const vpdBenar = esPakai * (1 - rhPakai / 100);
+      const selisih = Math.abs(vpdSiswa - vpdBenar);
+
+      if (selisih <= 0.03) {
+        feedback.className = 'text-xs font-extrabold text-[#1B4332]';
+        feedback.textContent = `✓ Hitungan VPD sesuai (${vpdBenar.toFixed(2).replace('.', ',')} kPa)!`;
+      } else {
+        feedback.className = 'text-xs font-bold text-[#C2410C]';
+        feedback.textContent = `Hitungan dari inputmu ≈ ${vpdBenar.toFixed(2).replace('.', ',')} kPa — tetap diuji ke ML pakai VPD ${vpdSiswa.toFixed(2).replace('.', ',')} kPa.`;
+      }
+
+      const tRaw = parseFloat(document.getElementById('subT1').value);
+      const suhuUntukML = isNaN(tRaw) ? 32 : tRaw;
+      const kelas = telusuriPohon(MODEL_KARHUTLA.pohon, {
+        temperature_2m: suhuUntukML,
+        relative_humidity_2m: rhPakai,
+        vapour_pressure_deficit: vpdSiswa
+      });
+
+      const vpdTampil = vpdSiswa.toFixed(2).replace('.', ',');
+      if (kelas === 2) {
+        badge.className = 'text-xs font-extrabold px-3 py-1 bg-[#FF9E44] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = `VPD ${vpdTampil} kPa → DARURAT`;
+      } else if (kelas === 1) {
+        badge.className = 'text-xs font-extrabold px-3 py-1 bg-[#FDE047] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = `VPD ${vpdTampil} kPa → WASPADA`;
+      } else {
+        badge.className = 'text-xs font-extrabold px-3 py-1 bg-[#B7E4C7] text-[#111814] border-2 border-[#111814]';
+        badge.textContent = `VPD ${vpdTampil} kPa → AMAN`;
+      }
+    }
+
+    function jalankanPrediksiML() {
+      const suhu = parseFloat(document.getElementById('inputSuhu').value);
+      const kelembapan = parseFloat(document.getElementById('inputKelembapan').value);
+      const vpd = hitungVPD(suhu, kelembapan);
+
+      document.getElementById('valSuhu').textContent = suhu + ' °C';
+      document.getElementById('valKelembapan').textContent = kelembapan + ' %';
+      document.getElementById('valVpd').textContent = vpd.toFixed(2) + ' kPa';
+
+      const kelas = telusuriPohon(MODEL_KARHUTLA.pohon, {
+        temperature_2m: suhu,
+        relative_humidity_2m: kelembapan,
+        vapour_pressure_deficit: vpd
+      });
+
+      const box = document.getElementById('boxHasilML');
+      const teks = document.getElementById('teksStatusML');
+      const desc = document.getElementById('deskripsiStatusML');
+
+      if (kelas === 2) {
+        box.className = 'p-6 sm:p-8 bg-[#FF9E44] brutal-box text-center transition-all duration-150';
+        teks.className = 'font-display text-3xl font-bold text-[#111814]';
+        teks.textContent = 'DARURAT';
+        desc.textContent = `VPD ${vpd.toFixed(2)} kPa, Suhu ${suhu}°C, Kelembapan Udara ${kelembapan}%. Udara sangat kering dan rawan memicu kebakaran lahan gambut.`;
+      } else if (kelas === 1) {
+        box.className = 'p-6 sm:p-8 bg-[#FDE047] brutal-box text-center transition-all duration-150';
+        teks.className = 'font-display text-3xl font-bold text-[#111814]';
+        teks.textContent = 'WASPADA';
+        desc.textContent = `VPD ${vpd.toFixed(2)} kPa, Suhu ${suhu}°C, Kelembapan Udara ${kelembapan}%. Kondisi mulai mengering, perlu pemantauan rutin.`;
+      } else {
+        box.className = 'p-6 sm:p-8 bg-[#B7E4C7] brutal-box text-center transition-all duration-150';
+        teks.className = 'font-display text-3xl font-bold text-[#111814]';
+        teks.textContent = 'AMAN';
+        desc.textContent = `VPD ${vpd.toFixed(2)} kPa, Suhu ${suhu}°C, Kelembapan Udara ${kelembapan}%. Kelembapan udara cukup tinggi dan suhu normal, potensi kebakaran sangat rendah.`;
+      }
+    }
+
+    // 4. SIMULASI ANIMASI RAMBAT BARA GAMBUT (10 CM/JAM)
+    const canvas = document.getElementById('canvasSimulasi');
+    const ctx = canvas.getContext('2d');
+
+    const POHON_HUTAN = [
+      { jarakCm: 25, tinggi: 52, skala: 0.92 },
+      { jarakCm: 65, tinggi: 66, skala: 1.08 },
+      { jarakCm: 115, tinggi: 58, skala: 0.98 },
+      { jarakCm: 165, tinggi: 70, skala: 1.12 },
+      { jarakCm: 280, tinggi: 62, skala: 1.02 },
+      { jarakCm: 420, tinggi: 68, skala: 1.08 },
+      { jarakCm: 680, tinggi: 60, skala: 1.0 },
+      { jarakCm: 1100, tinggi: 72, skala: 1.14 },
+      { jarakCm: 1650, tinggi: 64, skala: 1.04 }
+    ];
+
+    let stateRambat = { jam: 12, totalJarak: 120, maxSkalaCm: 200 };
+    let partikelAsap = [];
+
+    function tentukanSkalaCm(totalJarak) {
+      if (totalJarak <= 200) return 200;
+      if (totalJarak <= 500) return 500;
+      if (totalJarak <= 1000) return 1000;
+      return 2000;
+    }
+
+    function hitungRambatApi() {
+      const jam = Math.max(1, Math.min(200, parseFloat(document.getElementById('inputJam').value) || 1));
+      const kecepatan = 10;
+      const totalJarak = jam * kecepatan;
+      const maxSkalaCm = tentukanSkalaCm(totalJarak);
+
+      stateRambat = { jam, totalJarak, maxSkalaCm };
+
+      if (totalJarak >= 100) {
+        document.getElementById('hasilJarak').textContent = (totalJarak / 100).toFixed(2) + ' meter';
+      } else {
+        document.getElementById('hasilJarak').textContent = totalJarak + ' cm';
+      }
+
+      const jumlahTerbakar = POHON_HUTAN.filter(p => p.jarakCm <= maxSkalaCm && totalJarak >= p.jarakCm).length;
+
+      let analogi = '';
+      let luas = '';
+
+      if (jam <= 3) {
+        analogi = `Jarak ${totalJarak} cm setara dengan panjang penggaris sekolah (30 cm) atau lebar meja belajar.`;
+        luas = jumlahTerbakar > 0
+          ? `Bara mulai menyentuh akar ${jumlahTerbakar} pohon pertama dan memicu asap tipis di permukaan.`
+          : 'Bara masih di titik awal bawah tanah, belum menyentuh akar pohon terdekat.';
+      } else if (jam <= 15) {
+        analogi = `Jarak ${totalJarak} cm (${(totalJarak/100).toFixed(2)} meter) setara dengan tinggi pinggang hingga rentang lengan orang dewasa.`;
+        luas = `Semakin jauh bara merambat, kini ${jumlahTerbakar} pohon di jalurnya akarnya terbakar dan tajuknya ikut terdampak.`;
+      } else if (jam <= 72) {
+        analogi = `Jarak ${(totalJarak/100).toFixed(1)} meter setara dengan panjang bus pariwisata atau lapangan bulu tangkis!`;
+        luas = `Rambatan bara bawah tanah sudah melewati ${jumlahTerbakar} pohon di hutan dan menimbulkan kepulan asap lebih banyak.`;
+      } else {
+        analogi = `Jarak ${(totalJarak/100).toFixed(1)} meter setara dengan panjang lapangan sepak bola standar!`;
+        luas = `Area bara gambut semakin luas dengan ${jumlahTerbakar} pohon terdampak kebakaran akar & tajuk.`;
+      }
+
+      document.getElementById('teksAnalogi').textContent = analogi;
+      document.getElementById('teksLuas').textContent = luas;
+
+      const labelSkala = maxSkalaCm >= 1000
+        ? `Skala tampilan: 0 m – ${(maxSkalaCm / 100).toFixed(0)} m (otomatis menyesuaikan jarak)`
+        : `Skala tampilan: 0 cm – ${maxSkalaCm} cm (otomatis menyesuaikan jarak)`;
+      document.getElementById('labelSkalaKanvas').textContent = labelSkala;
+    }
+
+    function jarakKeX(jarakCm, maxSkalaCm) {
+      const startX = 48;
+      const endX = canvas.width - 36;
+      const rasio = Math.min(1, Math.max(0, jarakCm / maxSkalaCm));
+      return startX + rasio * (endX - startX);
+    }
+
+    function gambarLatarHutan(yTanah) {
+      ctx.fillStyle = '#74A892';
+      ctx.fillRect(0, 0, canvas.width, yTanah);
+
+      ctx.fillStyle = '#95C2A6';
+      ctx.fillRect(0, yTanah - 42, canvas.width, 42);
+
+      ctx.fillStyle = 'rgba(254, 249, 195, 0.35)';
+      ctx.beginPath();
+      ctx.arc(canvas.width - 105, 30, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#40916C';
+      ctx.beginPath();
+      ctx.moveTo(0, yTanah);
+      ctx.quadraticCurveTo(160, yTanah - 44, 320, yTanah - 20);
+      ctx.quadraticCurveTo(480, yTanah - 50, canvas.width, yTanah - 22);
+      ctx.lineTo(canvas.width, yTanah);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#2D6A4F';
+      for (let x = 20; x < canvas.width; x += 44) {
+        const tinggiBg = 22 + ((x * 11) % 18);
+        ctx.fillRect(x - 2, yTanah - tinggiBg, 4, tinggiBg);
+        ctx.beginPath();
+        ctx.arc(x, yTanah - tinggiBg - 5, 11, 0, Math.PI * 2);
+        ctx.arc(x - 6, yTanah - tinggiBg - 2, 8, 0, Math.PI * 2);
+        ctx.arc(x + 6, yTanah - tinggiBg - 2, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#4A2C18';
+      ctx.fillRect(0, yTanah, canvas.width, canvas.height - yTanah);
+
+      ctx.fillStyle = '#3B2212';
+      ctx.fillRect(0, yTanah + 40, canvas.width, canvas.height - yTanah - 40);
+
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.1)';
+      for (let gx = 16; gx < canvas.width; gx += 34) {
+        ctx.fillRect(gx, yTanah + 22, 10, 2);
+        ctx.fillRect(gx + 14, yTanah + 58, 12, 2);
+        ctx.fillRect(gx + 5, yTanah + 94, 9, 2);
+      }
+
+      ctx.strokeStyle = '#40916C';
+      ctx.lineWidth = 2;
+      for (let rx = 12; rx < canvas.width; rx += 26) {
+        ctx.beginPath();
+        ctx.moveTo(rx, yTanah);
+        ctx.lineTo(rx - 4, yTanah - 6);
+        ctx.moveTo(rx, yTanah);
+        ctx.lineTo(rx + 4, yTanah - 7);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#2D6A4F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, yTanah);
+      ctx.lineTo(canvas.width, yTanah);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '600 10px Plus Jakarta Sans';
+      ctx.fillText('Lapisan Gambut Bawah Tanah', 14, yTanah + 16);
+    }
+
+    function gambarPohonRealistis(x, yTanah, pohon, terbakar, waktuDetik) {
+      const s = pohon.skala;
+      const tBatang = pohon.tinggi;
+
+      ctx.strokeStyle = terbakar ? '#EA580C' : '#9C6644';
+      ctx.lineWidth = terbakar ? 2.5 : 2;
+      ctx.beginPath();
+      ctx.moveTo(x - 2, yTanah + 1);
+      ctx.quadraticCurveTo(x - 12 * s, yTanah + 16, x - 22 * s, yTanah + 32);
+      ctx.moveTo(x - 10 * s, yTanah + 12);
+      ctx.quadraticCurveTo(x - 20 * s, yTanah + 18, x - 26 * s, yTanah + 24);
+      ctx.moveTo(x, yTanah + 1);
+      ctx.quadraticCurveTo(x + 1, yTanah + 20, x - 3 * s, yTanah + 38);
+      ctx.moveTo(x + 2, yTanah + 1);
+      ctx.quadraticCurveTo(x + 12 * s, yTanah + 16, x + 22 * s, yTanah + 31);
+      ctx.moveTo(x + 10 * s, yTanah + 12);
+      ctx.quadraticCurveTo(x + 20 * s, yTanah + 18, x + 26 * s, yTanah + 23);
+      ctx.stroke();
+
+      ctx.strokeStyle = terbakar ? '#4A2511' : '#7F4F24';
+      ctx.lineWidth = 6.5 * s;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x, yTanah);
+      ctx.lineTo(x, yTanah - tBatang);
+      ctx.stroke();
+
+      ctx.lineWidth = 4 * s;
+      ctx.beginPath();
+      ctx.moveTo(x, yTanah - tBatang * 0.52);
+      ctx.lineTo(x - 13 * s, yTanah - tBatang * 0.72);
+      ctx.moveTo(x, yTanah - tBatang * 0.62);
+      ctx.lineTo(x + 14 * s, yTanah - tBatang * 0.8);
+      ctx.stroke();
+
+      const klaster = [
+        { dx: 0, dy: -tBatang - 14 * s, r: 16 * s },
+        { dx: -14 * s, dy: -tBatang - 5 * s, r: 13 * s },
+        { dx: 14 * s, dy: -tBatang - 6 * s, r: 13 * s },
+        { dx: -8 * s, dy: -tBatang - 18 * s, r: 12 * s },
+        { dx: 9 * s, dy: -tBatang - 17 * s, r: 12 * s }
+      ];
+
+      klaster.forEach((k, idx) => {
+        ctx.fillStyle = terbakar
+          ? (idx % 2 === 0 ? '#9A3412' : '#5C2412')
+          : (idx % 2 === 0 ? '#2D6A4F' : '#40916C');
+        ctx.beginPath();
+        ctx.arc(x + k.dx, yTanah + k.dy, k.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (!terbakar) {
+        ctx.fillStyle = '#52B788';
+        ctx.beginPath();
+        ctx.arc(x - 5 * s, yTanah - tBatang - 13 * s, 8 * s, 0, Math.PI * 2);
+        ctx.arc(x + 6 * s, yTanah - tBatang - 12 * s, 8 * s, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const kedip = 0.75 + 0.25 * Math.sin(waktuDetik * 9 + x);
+        ctx.fillStyle = `rgba(234, 88, 12, ${kedip})`;
+        ctx.beginPath();
+        ctx.arc(x, yTanah - 4, 8 * s, 0, Math.PI * 2);
+        ctx.arc(x + 4 * s, yTanah - tBatang * 0.75, 6.5 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(250, 204, 21, ${kedip})`;
+        ctx.beginPath();
+        ctx.arc(x, yTanah - 5, 4 * s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function perbaruiDanGambarAsap(xMulai, xAkhir, yTanah, waktuDetik) {
+      const lebarZona = Math.max(14, xAkhir - xMulai);
+      if (partikelAsap.length < 24 && Math.random() < 0.5) {
+        partikelAsap.push({
+          x: xMulai + Math.random() * lebarZona,
+          y: yTanah - 3,
+          r: 4.5 + Math.random() * 5.5,
+          vy: 0.45 + Math.random() * 0.55,
+          vx: (Math.random() - 0.35) * 0.35,
+          alpha: 0.5 + Math.random() * 0.25
+        });
+      }
+
+      for (let i = partikelAsap.length - 1; i >= 0; i--) {
+        const p = partikelAsap[i];
+        p.y -= p.vy;
+        p.x += p.vx + Math.sin(waktuDetik * 2.2 + i) * 0.18;
+        p.r += 0.045;
+        p.alpha -= 0.0042;
+
+        if (p.alpha <= 0.02 || p.y < 14) {
+          partikelAsap.splice(i, 1);
+          continue;
+        }
+
+        ctx.fillStyle = `rgba(241, 245, 249, ${p.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function animasiKanvas(ms) {
+      const waktuDetik = ms / 1000;
+      const { totalJarak, maxSkalaCm } = stateRambat;
+      const yTanah = 132;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      gambarLatarHutan(yTanah);
+
+      const xMulai = jarakKeX(0, maxSkalaCm);
+      const xAkhir = Math.max(xMulai + 18, jarakKeX(totalJarak, maxSkalaCm));
+
+      perbaruiDanGambarAsap(xMulai, xAkhir, yTanah, waktuDetik);
+
+      POHON_HUTAN.forEach((pohon) => {
+        if (pohon.jarakCm <= maxSkalaCm) {
+          const xPohon = jarakKeX(pohon.jarakCm, maxSkalaCm);
+          const terbakar = totalJarak >= pohon.jarakCm;
+          gambarPohonRealistis(xPohon, yTanah, pohon, terbakar, waktuDetik);
+        }
+      });
+
+      const pendar = 0.85 + 0.15 * Math.sin(waktuDetik * 6);
+      ctx.fillStyle = `rgba(234, 88, 12, ${pendar})`;
+      ctx.fillRect(xMulai, yTanah + 46, xAkhir - xMulai, 36);
+
+      const jumlahBara = Math.min(20, Math.max(3, Math.floor((xAkhir - xMulai) / 26)));
+      for (let i = 0; i < jumlahBara; i++) {
+        const bx = xMulai + ((i + 0.5) / jumlahBara) * (xAkhir - xMulai);
+        const by = yTanah + 56 + Math.sin(waktuDetik * 5 + i * 1.3) * 5;
+        ctx.fillStyle = i === jumlahBara - 1 ? '#fef08a' : '#fed7aa';
+        ctx.beginPath();
+        ctx.arc(bx, by, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 11px Plus Jakarta Sans';
+      const labelJarak = totalJarak >= 100 ? (totalJarak / 100).toFixed(2) + ' m' : totalJarak + ' cm';
+      const teksPosisiX = Math.min(canvas.width - 140, xMulai + 6);
+      ctx.fillText(`🔥 ${labelJarak} (${stateRambat.jam} jam)`, teksPosisiX, yTanah + 69);
+
+      const ySkala = canvas.height - 20;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(xMulai, ySkala);
+      ctx.lineTo(canvas.width - 36, ySkala);
+      ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '10px Plus Jakarta Sans';
+      ctx.fillText('0', xMulai - 3, ySkala + 13);
+      const labelMax = maxSkalaCm >= 1000 ? (maxSkalaCm / 100) + ' m' : maxSkalaCm + ' cm';
+      ctx.fillText(labelMax, canvas.width - 62, ySkala + 13);
+
+      requestAnimationFrame(animasiKanvas);
+    }
+
+    perbaruiTampilanSegitigaAnimasi();
+    jalankanPrediksiML();
+    hitungRambatApi();
+    requestAnimationFrame(animasiKanvas);
+  </script>
+</body>
+</html>
